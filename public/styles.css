@@ -1,25 +1,25 @@
 /*
-   Cuidador canino Jhana - Design System & Custom Stylesheet
-   Terracota Salmantina — Cuidado & Paseos Caninos en Salamanca
+   Asociación Canina Ascato - Design System & Custom Stylesheet
+   Azul Mediterráneo Murciano — Guardería & Residencia Canina en Totana, Murcia
 */
 
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 :root {
   /* Color Palette - Light Mode */
-  --bg-primary: #fdf6f0;
-  --bg-secondary: #f7ece2;
+  --bg-primary: #f3f8fd;
+  --bg-secondary: #e6f0f8;
   --bg-card: #ffffff;
-  --text-primary: #2a160a;
-  --text-secondary: #6a3e26;
-  --color-primary: #8b3a1e;
-  --color-primary-light: #a04828;
-  --color-primary-rgb: 139, 58, 30;
-  --color-secondary: #c05c2e;
-  --color-secondary-light: #d06838;
-  --color-accent: #e08c20;
-  --color-accent-rgb: 224, 140, 32;
-  --border-color: #e8d4c4;
+  --text-primary: #0c2138;
+  --text-secondary: #38607a;
+  --color-primary: #1568a0;
+  --color-primary-light: #2278b4;
+  --color-primary-rgb: 21, 104, 160;
+  --color-secondary: #1e8fa8;
+  --color-secondary-light: #2aa3be;
+  --color-accent: #e89820;
+  --color-accent-rgb: 232, 152, 32;
+  --border-color: #c4d8e8;
 
   /* Shared */
   --font-title: 'Outfit', sans-serif;
@@ -30,26 +30,26 @@
   --radius-full: 9999px;
   --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
   --shadow-md: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
-  --shadow-lg: 0 20px 25px -5px rgba(139,58,30,0.15), 0 10px 10px -5px rgba(139,58,30,0.08);
+  --shadow-lg: 0 20px 25px -5px rgba(21,104,160,0.15), 0 10px 10px -5px rgba(21,104,160,0.08);
   --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 [data-theme="dark"] {
-  --bg-primary: #160907;
-  --bg-secondary: #1f0e08;
-  --bg-card: #2a140c;
-  --text-primary: #f8ece4;
-  --text-secondary: #c09070;
-  --color-primary: #e05c30;
-  --color-primary-light: #ee6e40;
-  --color-primary-rgb: 224, 92, 48;
-  --color-secondary: #d06828;
-  --color-secondary-light: #e07830;
-  --color-accent: #f0a030;
-  --color-accent-rgb: 240, 160, 48;
-  --border-color: #3a1a0c;
+  --bg-primary: #060e18;
+  --bg-secondary: #0a1622;
+  --bg-card: #0f2030;
+  --text-primary: #e4f0fc;
+  --text-secondary: #78a8c8;
+  --color-primary: #38a0e0;
+  --color-primary-light: #4ab2ee;
+  --color-primary-rgb: 56, 160, 224;
+  --color-secondary: #28b4c8;
+  --color-secondary-light: #36c4d8;
+  --color-accent: #f0b830;
+  --color-accent-rgb: 240, 184, 48;
+  --border-color: #142030;
 }
 
 /* ============================

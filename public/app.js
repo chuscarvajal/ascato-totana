@@ -1,6 +1,6 @@
 /*
-   Cuidador canino Jhana - Interactive Client Logic
-   Paseos, Guardería y Cuidado Canino en Salamanca
+   Ascato Asociación Canina - Interactive Client Logic
+   Guardería, Residencia y Asesoramiento Canino en Totana, Murcia
 */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -69,39 +69,39 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   const quizData = [
     {
-      question: "¿Por qué necesitas cuidado para tu perro?",
+      question: "¿Por qué buscas cuidado para tu perro?",
       options: [
         { text: "Trabajo muchas horas y mi perro se queda solo en casa", score: "guarderia" },
-        { text: "No tengo tiempo suficiente para sacarlo a pasear todos los días", score: "paseo" },
-        { text: "Me voy de viaje o vacaciones y necesito quien lo cuide", score: "cuidado" },
-        { text: "Tiene ansiedad por separación y necesita compañía activa", score: "guarderia" }
+        { text: "Me voy de viaje o vacaciones y necesito quien lo cuide varios días", score: "residencia" },
+        { text: "Tengo dudas sobre su alimentación o comportamiento", score: "asesoramiento" },
+        { text: "Tiene ansiedad por separación y necesita compañía activa durante el día", score: "guarderia" }
       ]
     },
     {
-      question: "¿Cuántas horas diarias pasa tu perro solo en casa?",
+      question: "¿Cuánto tiempo necesitas el servicio?",
       options: [
-        { text: "Menos de 4 horas — solo necesito ayuda algún día", score: "paseo" },
-        { text: "Entre 4 y 8 horas — toda la jornada laboral", score: "guarderia" },
-        { text: "Más de 8 horas — turno largo o trabajo a turnos", score: "guarderia" },
-        { text: "Varios días seguidos por viaje o compromiso largo", score: "cuidado" }
+        { text: "Solo durante la jornada laboral (horas de día)", score: "guarderia" },
+        { text: "Varios días o semanas seguidas — me voy fuera", score: "residencia" },
+        { text: "Un fin de semana o periodo corto puntual", score: "residencia" },
+        { text: "Solo necesito consejo o información sobre cuidado canino", score: "asesoramiento" }
       ]
     },
     {
       question: "¿Cómo es el carácter de tu perro?",
       options: [
-        { text: "Muy activo y necesita mucho ejercicio diario", score: "paseo" },
-        { text: "Sociable — le encanta estar con personas o perros", score: "guarderia" },
-        { text: "Tranquilo, necesita compañía pero no mucha actividad", score: "cuidado" },
-        { text: "Tímido o nervioso — requiere un ambiente familiar y calmado", score: "cuidado" }
+        { text: "Muy activo y sociable — le encanta jugar con otros perros", score: "guarderia" },
+        { text: "Tranquilo, se adapta bien a entornos nuevos", score: "residencia" },
+        { text: "Tímido o nervioso — necesita un ambiente familiar y calmado", score: "residencia" },
+        { text: "Tiene algún problema de comportamiento o alimentación que me preocupa", score: "asesoramiento" }
       ]
     },
     {
-      question: "¿Con qué frecuencia necesitas el servicio?",
+      question: "¿Con qué frecuencia lo necesitas?",
       options: [
-        { text: "Todos los días o casi todos los días", score: "paseo" },
-        { text: "Varios días a la semana de forma regular", score: "guarderia" },
-        { text: "Puntualmente para viajes o situaciones concretas", score: "cuidado" },
-        { text: "No sé todavía — quiero conocer las opciones primero", score: "paseo" }
+        { text: "Todos los días laborables de forma regular", score: "guarderia" },
+        { text: "De vez en cuando, cuando viajo o tengo compromisos", score: "residencia" },
+        { text: "Solo quiero una consulta o asesoramiento puntual", score: "asesoramiento" },
+        { text: "No lo sé todavía — quiero conocer las opciones", score: "guarderia" }
       ]
     }
   ];
@@ -172,28 +172,28 @@ document.addEventListener('DOMContentLoaded', () => {
     progressFill.style.width = '100%';
     stepCount.innerText = 'Resultado';
 
-    const scores = { paseo: 0, guarderia: 0, cuidado: 0 };
+    const scores = { guarderia: 0, residencia: 0, asesoramiento: 0 };
     userAnswers.forEach((ansIdx, qIdx) => { scores[quizData[qIdx].options[ansIdx].score]++; });
 
-    let rec = 'paseo';
-    if (scores.guarderia >= scores.paseo && scores.guarderia >= scores.cuidado) rec = 'guarderia';
-    else if (scores.cuidado >= scores.paseo && scores.cuidado >= scores.guarderia) rec = 'cuidado';
+    let rec = 'guarderia';
+    if (scores.residencia >= scores.guarderia && scores.residencia >= scores.asesoramiento) rec = 'residencia';
+    else if (scores.asesoramiento >= scores.guarderia && scores.asesoramiento >= scores.residencia) rec = 'asesoramiento';
 
-    if (rec === 'paseo') {
-      resultTitle.innerText = "Paseos Diarios — la solución perfecta para ti";
-      resultDesc.innerText = "Tu perro necesita salir a ejercitarse y socializar de forma regular. Los paseos diarios de Jhana son exactamente lo que buscas.";
-      recDesc.innerText = "Salidas individuales o en pequeño grupo con fotos incluidas. Tu perro llegará a casa ejercitado, feliz y listo para descansar.";
-      btnSelectResultPackage.setAttribute('data-target-package', 'paseo');
-    } else if (rec === 'guarderia') {
+    if (rec === 'guarderia') {
       resultTitle.innerText = "Guardería Diurna — compañía activa todo el día";
-      resultDesc.innerText = "Tu perro necesita más que un paseo — necesita compañía real durante el día. La guardería de Jhana es el entorno perfecto para él.";
-      recDesc.innerText = "Un ambiente familiar, tranquilo y lleno de atención mientras tú trabajas. Tu perro estará activo, acompañado y feliz desde la mañana hasta que lo recojas.";
+      resultDesc.innerText = "Tu perro necesita compañía real durante el día. La guardería de Ascato es el entorno perfecto para él mientras tú trabajas.";
+      recDesc.innerText = "Un ambiente seguro, tranquilo y lleno de atención en Totana. Tu perro estará acompañado, activo y feliz desde la mañana hasta que lo recojas.";
       btnSelectResultPackage.setAttribute('data-target-package', 'guarderia');
+    } else if (rec === 'residencia') {
+      resultTitle.innerText = "Residencia Canina — la alternativa más tranquila";
+      resultDesc.innerText = "Tu perro necesita un hogar temporal durante tu ausencia. La residencia de Ascato le da exactamente eso: cuidado 24h con cariño y profesionalidad.";
+      recDesc.innerText = "Tu perro vive con nosotros durante tu viaje o vacaciones. Recibe comidas, paseos, mimos y compañía constante. Volverá feliz y bien cuidado.";
+      btnSelectResultPackage.setAttribute('data-target-package', 'residencia');
     } else {
-      resultTitle.innerText = "Cuidado en Casa — la alternativa más cálida";
-      resultDesc.innerText = "Tu perro necesita un hogar temporal, no una residencia. El cuidado en casa de Jhana le da exactamente eso: un entorno familiar y lleno de cariño.";
-      recDesc.innerText = "Tu perro duerme y vive en casa de Jhana durante tu ausencia. Recibe comidas, paseos, mimos y compañía constante. Te irás de viaje con total tranquilidad.";
-      btnSelectResultPackage.setAttribute('data-target-package', 'cuidado');
+      resultTitle.innerText = "Asesoramiento Canino — resuelve tus dudas";
+      resultDesc.innerText = "Tienes preguntas sobre alimentación, comportamiento o cuidado. El equipo de Ascato puede orientarte sin compromiso.";
+      recDesc.innerText = "Consulta personalizada sobre las necesidades de tu perro. Te explicamos lo que necesitas saber y te recomendamos los productos adecuados para él.";
+      btnSelectResultPackage.setAttribute('data-target-package', 'asesoramiento');
     }
   }
 
@@ -207,9 +207,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 4. Pricing Calculator
   // ==========================================
-  const pkgPaseo = document.getElementById('pkg-paseo');
   const pkgGuarderia = document.getElementById('pkg-guarderia');
-  const pkgCuidado = document.getElementById('pkg-cuidado');
+  const pkgResidencia = document.getElementById('pkg-residencia');
+  const pkgAsesoramiento = document.getElementById('pkg-asesoramiento');
   const rangeSessions = document.getElementById('range-sessions');
   const sessionCountVal = document.getElementById('session-count-val');
   const sessionsLabel = document.getElementById('sessions-label');
@@ -226,17 +226,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnBookSession = document.getElementById('btn-book-session');
 
   const packages = {
-    paseo:     { name: "Paseos Diarios",    unitPrice: 9,  unitLabel: "paseos",  sliderMin: 1, sliderMax: 20, sliderDefault: 5,  priceLabel: "9€/paseo",   sessionLabel: "2. Número de Paseos" },
-    guarderia: { name: "Guardería Diurna",  unitPrice: 17, unitLabel: "días",    sliderMin: 1, sliderMax: 20, sliderDefault: 5,  priceLabel: "17€/día",    sessionLabel: "2. Número de Días" },
-    cuidado:   { name: "Cuidado en Casa",   unitPrice: 20, unitLabel: "noches",  sliderMin: 1, sliderMax: 14, sliderDefault: 3,  priceLabel: "20€/noche",  sessionLabel: "2. Número de Noches" }
+    guarderia:     { name: "Guardería Diurna",   unitPrice: 15, unitLabel: "días",     sliderMin: 1, sliderMax: 20, sliderDefault: 5,  priceLabel: "15€/día",    sessionLabel: "2. Número de Días" },
+    residencia:    { name: "Residencia Canina",  unitPrice: 20, unitLabel: "noches",   sliderMin: 1, sliderMax: 20, sliderDefault: 5,  priceLabel: "20€/noche",  sessionLabel: "2. Número de Noches" },
+    asesoramiento: { name: "Asesoramiento",      unitPrice: 0,  unitLabel: "consultas",sliderMin: 1, sliderMax: 5,  sliderDefault: 1,  priceLabel: "Consultar",  sessionLabel: "2. Número de Consultas" }
   };
 
-  let activePackage = 'paseo';
+  let activePackage = 'guarderia';
 
   function selectPackage(pkgKey) {
     if (!packages[pkgKey]) return;
     activePackage = pkgKey;
-    [pkgPaseo, pkgGuarderia, pkgCuidado].forEach(el => { if (el) el.classList.remove('selected'); });
+    [pkgGuarderia, pkgResidencia, pkgAsesoramiento].forEach(el => { if (el) el.classList.remove('selected'); });
     const targetEl = document.getElementById(`pkg-${pkgKey}`);
     if (targetEl) targetEl.classList.add('selected');
     const pkg = packages[pkgKey];
@@ -249,10 +249,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function setupCalculatorEvents() {
-    if (!pkgPaseo) return;
-    pkgPaseo.addEventListener('click', () => selectPackage('paseo'));
+    if (!pkgGuarderia) return;
     pkgGuarderia.addEventListener('click', () => selectPackage('guarderia'));
-    pkgCuidado.addEventListener('click', () => selectPackage('cuidado'));
+    pkgResidencia.addEventListener('click', () => selectPackage('residencia'));
+    pkgAsesoramiento.addEventListener('click', () => selectPackage('asesoramiento'));
     rangeSessions.addEventListener('input', (e) => { sessionCountVal.innerText = e.target.value; calculateCosts(); });
     [addonHome, addonSupport, addonMaterials].forEach(a => {
       if (a) a.addEventListener('click', () => { a.classList.toggle('selected'); calculateCosts(); });
@@ -287,9 +287,8 @@ document.addEventListener('DOMContentLoaded', () => {
       activeAddonsNames.push(`Fotos diarias (+${cost}€)`);
     }
     if (addonMaterials && addonMaterials.classList.contains('selected')) {
-      const cost = qty * 5;
-      addonsTotal += cost;
-      activeAddonsNames.push(`Recogida a domicilio (+${cost}€)`);
+      addonsTotal += 5;
+      activeAddonsNames.push(`Recogida/entrega (+5€)`);
     }
 
     const grandTotal = baseCost + addonsTotal;
@@ -371,7 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
         formStatus.className = "form-status error";
         return;
       }
-      formStatus.innerText = "¡Gracias por contactar con Jhana! Te responderá lo antes posible.";
+      formStatus.innerText = "¡Gracias por contactar con Ascato! Te responderemos lo antes posible.";
       formStatus.className = "form-status success";
       contactForm.reset();
       setTimeout(() => { formStatus.style.display = 'none'; }, 5000);
